@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Image, MessageSquare, Home } from "lucide-react";
+import { LayoutDashboard, Image, Home } from "lucide-react";
 
 export default function AdminHeader() {
   const pathname = usePathname();

@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Дизель Сервис Капиталка86
 
-## Getting Started
+Сайт дизельного сервиса в Нефтеюганске: ремонт ТНВД, дизельных форсунок и систем Common Rail.
+Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Supabase.
 
-First, run the development server:
+## Что внутри
+
+- Публичные страницы: главная, услуги, цены, о нас, галерея, контакты, политика конфиденциальности.
+- Формы заявки с обязательным согласием на обработку персональных данных.
+- Админ-панель: заявки и управление галереей (Supabase Auth, вход по email/паролю).
+- SEO: метаданные, Open Graph, JSON-LD (`AutoRepair`, FAQ, хлебные крошки), `sitemap.xml`, `robots.txt`, PWA-манифест.
+
+## Требования
+
+- Node.js 20.9+ (рекомендуется 22 LTS)
+- Аккаунт Supabase (если нужны заявки и галерея)
+- Telegram-бот (если нужны уведомления о заявках)
+
+## Установка и запуск
 
 ```bash
+npm install
+cp .env.example .env.local   # Windows: copy .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Сайт: http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Основные команды:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev        # разработка
+npm run build      # production-сборка
+npm run start      # запуск собранного сайта
+npm run lint       # ESLint
+npx tsc --noEmit   # проверка типов
+```
 
-## Learn More
+## Переменные окружения
 
-To learn more about Next.js, take a look at the following resources:
+| Переменная | Обязательна | Назначение |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Да для production | Публичный адрес сайта, используется в canonical, Open Graph, sitemap и robots. Без протокола в конце слэша не нужен: `https://example.ru`. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Для заявок и галереи | URL проекта Supabase. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Для заявок и галереи | Публичный ключ Supabase (publishable/anon). |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Альтернатива | Поддерживается как запасное имя, если интеграция Vercel создала ключ с этим именем. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Для API и админки | Service role ключ. Только на сервере, не публиковать. |
+| `TG_BOT_TOKEN` | Для уведомлений | Токен Telegram-бота. |
+| `TG_CHAT_ID` | Для уведомлений | ID чата, куда приходят заявки. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Если Supabase/Telegram не настроены, сайт продолжает работать: формы отвечают успешно, но заявки не сохраняются и не отправляются.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Supabase: таблицы `leads` и `gallery`, публичный bucket `gallery` в Storage. Готовый SQL — `supabase/schema.sql` (выполнить в Supabase → SQL Editor).
 
-## Deploy on Vercel
+## Подключение Supabase к Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Вариант 1 — интеграция из Vercel Marketplace:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Vercel → проект → вкладка **Storage** → **Create Database** / **Marketplace** → **Supabase**.
+2. Подключите существующий проект Supabase или создайте новый.
+3. Интеграция добавит переменные окружения автоматически. Проверьте, что есть `NEXT_PUBLIC_SUPABASE_URL` и ключ (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` или `NEXT_PUBLIC_SUPABASE_ANON_KEY`) — код поддерживает оба имени.
+4. Выполните `supabase/schema.sql` в SQL Editor.
+5. Сделайте **Redeploy** (переменные применяются только к новой сборке).
+
+Вариант 2 — вручную:
+
+1. Supabase → Project Settings → API: скопируйте Project URL, publishable/anon key и service_role key.
+2. Vercel → Project → **Settings → Environment Variables**: добавьте переменные для Production, Preview и Development.
+3. Добавьте `NEXT_PUBLIC_SITE_URL` с реальным доменом.
+4. Выполните `supabase/schema.sql` и сделайте Redeploy.
+
+Пользователя для входа в админку создайте в Supabase → Authentication → Users.
+
+## Деплой
+
+Проект рассчитан на хостинг с Node.js (Vercel, Timeweb Cloud и т. п.). GitHub Pages не подходит: используются API-маршруты, Supabase Auth и серверный proxy.
+
+1. Задайте переменные окружения в панели хостинга.
+2. Обязательно укажите реальный домен в `NEXT_PUBLIC_SITE_URL` **до сборки** — иначе canonical и sitemap будут указывать на значение по умолчанию.
+3. Выполните сборку и запуск (`npm run build` + `npm run start`) или подключите репозиторий к Vercel.
+
+## Где что менять
+
+- Контакты, адрес, часы, ссылки на карты и отзывы — `lib/site.ts`.
+- Метаданные сайта и Open Graph — `app/layout.tsx`.
+- JSON-LD — `lib/schema.ts`, подключение в `app/(site)/layout.tsx` и на страницах.
+- Карта сайта и robots — `app/sitemap.ts`, `app/robots.ts`.
+- Политика конфиденциальности — `app/(site)/privacy/page.tsx`. Перед публикацией проверьте реквизиты оператора и дату.
+- Фотографии работ — `public/` или через админ-панель (Supabase Storage).
+- Цены — `app/(site)/prices/page.tsx` (сейчас без конкретных сумм, добавьте реальные).
+
+## Админ-панель
+
+- Вход: `/admin/login`
+- Заявки: `/admin`
+- Галерея: `/admin/gallery`
+
+Пользователя создайте в Supabase Authentication. Страницы админки закрыты от индексации и защищены proxy-редиректом.

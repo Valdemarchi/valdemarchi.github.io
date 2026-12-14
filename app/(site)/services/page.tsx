@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Container from "@/components/Container";
 import CTA from "@/components/CTA";
+import { faqSchema, breadcrumbSchema } from "@/lib/schema";
 import {
   Gauge,
   Wrench,
@@ -8,11 +10,21 @@ import {
   Search,
   Cog,
   ClipboardCheck,
-  Zap,
-  ShieldCheck,
-  Timer,
   HelpCircle,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Услуги — диагностика и ремонт ТНВД, форсунок и Common Rail",
+  description:
+    "Диагностика и ремонт ТНВД, дизельных форсунок и систем Common Rail в Нефтеюганске. Стендовая проверка, восстановление по заводским параметрам, гарантия.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Услуги — ремонт ТНВД, форсунок и Common Rail",
+    description:
+      "Диагностика и ремонт дизельной топливной аппаратуры в Нефтеюганске. ТНВД, форсунки, Common Rail.",
+    url: "/services",
+  },
+};
 
 const ACCENT = "text-red-500";
 const CARD =
@@ -96,29 +108,6 @@ const process = [
   },
 ];
 
-const advantages = [
-  {
-    title: "Точная диагностика",
-    desc: "Без лишней замены деталей",
-    icon: CheckCircle2,
-  },
-  {
-    title: "Гарантия",
-    desc: "На все виды работ",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Быстрые сроки",
-    desc: "Минимальный простой техники",
-    icon: Timer,
-  },
-  {
-    title: "Профессиональный опыт",
-    desc: "10+ лет работы с дизельными системами",
-    icon: Zap,
-  },
-];
-
 const faq = [
   {
     q: "Сколько занимает ремонт ТНВД?",
@@ -140,7 +129,7 @@ const faq = [
 
 export default function ServicesPage() {
   return (
-    <main className="bg-[#0B1220] text-white min-h-screen">
+    <div className="bg-[#0B1220] text-white min-h-screen">
 
       {/* HEADER */}
       <section className="py-20 border-b border-white/10">
@@ -236,6 +225,22 @@ export default function ServicesPage() {
         <CTA />
       </section>
 
-    </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faq)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbSchema([
+              { name: "Главная", path: "/" },
+              { name: "Услуги", path: "/services" },
+            ])
+          ),
+        }}
+      />
+
+    </div>
   );
 }

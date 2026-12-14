@@ -3,11 +3,12 @@
 import { useRouter } from "next/navigation";
 import { Phone, Trash2 } from "lucide-react";
 import { useState } from "react";
+import type { Lead } from "@/lib/types";
 
-export default function LeadCard({ lead }: any) {
+export default function LeadCard({ lead }: { lead: Lead }) {
   const router = useRouter();
 
-  const [status, setStatus] = useState(lead.status || "new");
+  const [status, setStatus] = useState<string>(lead.status || "new");
 
   async function changeStatus(value: string) {
     setStatus(value);
@@ -42,7 +43,7 @@ export default function LeadCard({ lead }: any) {
     router.refresh();
   }
 
-  const statusConfig: any = {
+  const statusConfig: Record<string, { label: string; color: string }> = {
     new: {
       label: "🔴 Новая",
       color: "bg-red-500/20 text-red-400 border-red-500/30",

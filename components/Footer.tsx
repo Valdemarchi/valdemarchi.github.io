@@ -1,17 +1,18 @@
 import Container from "@/components/Container";
 import Link from "next/link";
 import { Phone, Send, MapPin, Clock } from "lucide-react";
+import { navItems, site } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#080B12]">
       <Container>
-        <div className="py-16 grid gap-12 md:grid-cols-4">
+        <div className="py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
 
           {/* Логотип */}
           <div>
             <h2 className="text-2xl font-bold text-white">
-              Дизель Сервис Капиталка86
+              {site.name}
             </h2>
 
             <p className="mt-4 text-gray-400 leading-7">
@@ -26,25 +27,23 @@ export default function Footer() {
               Навигация
             </h3>
 
-            <div className="flex flex-col gap-3 text-gray-400">
+            <nav aria-label="Навигация в подвале" className="flex flex-col gap-3 text-gray-400">
 
-              <Link href="/">
+              <Link href="/" className="hover:text-white transition">
                 Главная
               </Link>
 
-              <Link href="/services">
-                Услуги
-              </Link>
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-white transition"
+                >
+                  {item.title}
+                </Link>
+              ))}
 
-              <Link href="/prices">
-                Цены
-              </Link>
-
-              <Link href="/contacts">
-                Контакты
-              </Link>
-
-            </div>
+            </nav>
           </div>
 
           {/* Контакты */}
@@ -55,36 +54,34 @@ export default function Footer() {
 
             <div className="space-y-4 text-gray-400">
 
-              <a
-                href="tel:+79822131272"
-                className="flex items-center gap-3 hover:text-white transition"
-              >
-                <Phone size={18} className="text-red-500" />
-                +7 (982) 213-12-72
-              </a>
+              {site.phones.map((phone, index) => (
+                <a
+                  key={phone}
+                  href={`tel:${phone}`}
+                  className="flex items-center gap-3 hover:text-white transition"
+                >
+                  <Phone size={18} className="text-red-500" aria-hidden="true" />
+                  {site.phoneDisplay[index]}
+                </a>
+              ))}
 
               <a
-                href="tel:+79527107616"
-                className="flex items-center gap-3 hover:text-white transition"
-              >
-                <Phone size={18} className="text-red-500" />
-                +7 (952) 710-76-16
-              </a>
-
-              <a
-                href="https://t.me/RemontTNVD86"
+                href={site.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 hover:text-white transition"
               >
-                <Send size={18} className="text-red-500" />
+                <Send size={18} className="text-red-500" aria-hidden="true" />
                 Telegram
               </a>
 
-              <div className="flex items-center gap-3">
-                <MapPin size={18} className="text-red-500" />
-                Парковая улица, 26, Нефтеюганск, Ханты-Мансийский автономный округ — Югра
-              </div>
+              <Link
+                href="/contacts"
+                className="flex items-start gap-3 hover:text-white transition"
+              >
+                <MapPin size={18} className="mt-1 shrink-0 text-red-500" aria-hidden="true" />
+                {site.address.full}
+              </Link>
 
             </div>
           </div>
@@ -97,17 +94,17 @@ export default function Footer() {
 
             <div className="flex items-start gap-3 text-gray-400">
 
-              <Clock size={18} className="mt-1 text-red-500" />
+              <Clock size={18} className="mt-1 text-red-500" aria-hidden="true" />
 
               <div>
                 <p>Пн – Пт: 09:00 – 19:00</p>
-                <p>Сб-Вс: 10:00 – 18:00</p>
+                <p>Сб – Вс: 10:00 – 18:00</p>
               </div>
 
             </div>
 
             <a
-              href="tel:+79822131272"
+              href={`tel:${site.phones[0]}`}
               className="mt-6 inline-flex items-center justify-center rounded-xl bg-red-600 px-6 py-3 font-medium hover:bg-red-700 transition"
             >
               Записаться
@@ -117,15 +114,19 @@ export default function Footer() {
 
         </div>
 
-        <div className="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
+        <div className="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-500">
 
           <p>
-            © {new Date().getFullYear()} Дизель Сервис Капиталка86. Все права защищены.
+            © {new Date().getFullYear()} {site.name}. Все права защищены.
           </p>
 
-          <p className="mt-3 md:mt-0">
-            Ремонт ТНВД • Common Rail • Форсунки
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <Link href="/privacy" className="hover:text-gray-300 transition">
+              Политика конфиденциальности
+            </Link>
+            <span aria-hidden="true">•</span>
+            <p>Ремонт ТНВД • Common Rail • Форсунки</p>
+          </div>
 
         </div>
       </Container>

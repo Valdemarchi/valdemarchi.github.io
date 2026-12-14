@@ -12,13 +12,17 @@ import {
   Award,
 } from "lucide-react";
 
-const images = ["/rail.jpeg", "/rail2.jpeg", "/rail3.jpeg"];
+const images = [
+  { src: "/rail.jpeg", alt: "Топливная рампа Common Rail после диагностики" },
+  { src: "/rail2.jpeg", alt: "Ремонт ТНВД на стенде в сервисе «Капиталка86»" },
+  { src: "/rail3.jpeg", alt: "Проверка дизельных форсунок Common Rail" },
+];
 
 const brands = [
-  { name: "Bosch", logo: "/brands/bosch.png" },
-  { name: "Delphi", logo: "/brands/delphi.png" },
-  { name: "Siemens", logo: "/brands/siemens.svg" },
-  { name: "Denso", logo: "/brands/denso.png" },
+  { name: "Bosch", logo: "/brands/bosch-light.svg", width: 500, height: 114 },
+  { name: "Delphi", logo: "/brands/delphi-light.png", width: 400, height: 127 },
+  { name: "Siemens", logo: "/brands/siemens-light.svg", width: 210, height: 50 },
+  { name: "Denso", logo: "/brands/denso-light.png", width: 496, height: 96 },
 ];
 
 const services = [
@@ -57,17 +61,22 @@ export default function Hero() {
   const [fade, setFade] = useState(false);
 
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
+
     const interval = setInterval(() => {
       setFade(true);
 
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setPrevIndex(index);
         setIndex((prev) => (prev + 1) % images.length);
         setFade(false);
       }, 400);
     }, 3500);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeoutId);
+    };
   }, [index]);
 
   return (
@@ -114,7 +123,7 @@ export default function Hero() {
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
 
               <a
-                href="tel:+79822131272<br>+79527107616"
+                href="tel:+79822131272"
                 className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-red-600 hover:bg-red-700 transition font-medium"
               >
                 <Phone size={18} />
@@ -141,8 +150,8 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 via-transparent to-blue-600/10 z-10" />
 
               <Image
-                src={images[prevIndex]}
-                alt="service"
+                src={images[prevIndex].src}
+                alt={images[prevIndex].alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 420px"
                 className={`object-cover transition-opacity duration-700 ${fade ? "opacity-100 scale-95" : "opacity-0 scale-95"
@@ -150,8 +159,8 @@ export default function Hero() {
               />
 
               <Image
-                src={images[index]}
-                alt="service"
+                src={images[index].src}
+                alt={images[index].alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 420px"
                 className={`object-cover transition-opacity duration-700 ${fade ? "opacity-0 scale-95" : "opacity-100 scale-95"
@@ -247,14 +256,17 @@ export default function Hero() {
 
                 <Image
                   src={brand.logo}
-                  alt={brand.name}
-                  width={160}
-                  height={60}
+                  alt={`Логотип ${brand.name}`}
+                  width={brand.width}
+                  height={brand.height}
                   className="
             object-contain
-            max-h-14
+            h-7
+            sm:h-9
+            md:h-12
             w-auto
-            opacity-80
+            max-w-full
+            opacity-85
             hover:opacity-100
             transition
           "

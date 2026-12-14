@@ -1,10 +1,25 @@
+import type { Metadata } from "next";
 import { Phone, MapPin, Clock, Wrench, Shield, Gauge } from "lucide-react";
 import Image from "next/image";
 import CTA from "@/components/CTA";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "О нас — дизельный сервис в Нефтеюганске",
+  description:
+    "Дизель Сервис Капиталка86 — более 10 лет ремонта ТНВД, форсунок и систем Common Rail в Нефтеюганске. Точная диагностика, прозрачный процесс и гарантия на работы.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "О нас — Дизель Сервис Капиталка86",
+    description:
+      "Более 10 лет ремонта дизельных топливных систем в Нефтеюганске. Диагностика, ремонт и гарантия.",
+    url: "/about",
+  },
+};
 
 export default function AboutPage() {
     return (
-        <main className="min-h-screen bg-[#0B1220] text-white">
+        <div className="min-h-screen bg-[#0B1220] text-white">
 
             <div className="max-w-6xl mx-auto px-6 py-16">
 
@@ -23,10 +38,11 @@ export default function AboutPage() {
                     <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                         <Image
                             src="/content.png"
-                            alt="Дизель Сервис Капиталка86 — визитка"
+                            alt={`${site.name} — визитная карточка сервиса`}
                             width={600}
                             height={370}
                             className="w-full h-auto object-cover"
+                            sizes="(max-width: 768px) 100vw, 600px"
                         />
                     </div>
 
@@ -36,24 +52,24 @@ export default function AboutPage() {
                 <div className="mt-10 grid md:grid-cols-3 gap-6">
 
                     <div className="p-6 rounded-2xl border border-white/10 bg-white/5">
-                        <Wrench className="text-red-500" />
-                        <h3 className="font-semibold mt-3">Ремонт</h3>
+                        <Wrench className="text-red-500" aria-hidden="true" />
+                        <h2 className="font-semibold mt-3 text-lg">Ремонт</h2>
                         <p className="text-sm text-gray-400 mt-2">
                             Полный ремонт ТНВД и Common Rail систем любой сложности.
                         </p>
                     </div>
 
                     <div className="p-6 rounded-2xl border border-white/10 bg-white/5">
-                        <Gauge className="text-red-500" />
-                        <h3 className="font-semibold mt-3">Диагностика</h3>
+                        <Gauge className="text-red-500" aria-hidden="true" />
+                        <h2 className="font-semibold mt-3 text-lg">Диагностика</h2>
                         <p className="text-sm text-gray-400 mt-2">
                             Точная компьютерная диагностика дизельных систем.
                         </p>
                     </div>
 
                     <div className="p-6 rounded-2xl border border-white/10 bg-white/5">
-                        <Shield className="text-red-500" />
-                        <h3 className="font-semibold mt-3">Гарантия</h3>
+                        <Shield className="text-red-500" aria-hidden="true" />
+                        <h2 className="font-semibold mt-3 text-lg">Гарантия</h2>
                         <p className="text-sm text-gray-400 mt-2">
                             Даём гарантию на все выполненные работы.
                         </p>
@@ -80,37 +96,42 @@ export default function AboutPage() {
                 {/* MAP */}
                 <div className="mt-10 rounded-2xl overflow-hidden border border-white/10">
                     <iframe
-                        src="https://yandex.com/map-widget/v1/?ll=72.578485%2C61.106028&mode=search&oid=73398760255&ol=biz&z=17.05"
-                        className="w-full h-[650px]"
+                        title={`${site.name} на карте — ${site.address.full}`}
+                        src={site.yandexMapEmbed}
+                        className="w-full h-[450px] md:h-[650px]"
                         loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
                     />
                 </div>
 
                 {/* CONTACTS */}
-                <div className="mt-6 grid md:grid-cols-3 gap-6">
+                <div id="contacts" className="mt-6 grid md:grid-cols-3 gap-6 scroll-mt-32">
 
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                        <MapPin className="text-red-500" />
-                        <h3 className="font-semibold mt-3">Адрес</h3>
+                        <MapPin className="text-red-500" aria-hidden="true" />
+                        <h2 className="font-semibold mt-3 text-lg">Адрес</h2>
                         <p className="text-sm text-gray-400 mt-2">
-                            Парковая улица, 26, Нефтеюганск, Ханты-Мансийский автономный округ — Югра
+                            {site.address.full}
                         </p>
                     </div>
 
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                        <Phone className="text-red-500" />
-                        <h3 className="font-semibold mt-3">Телефон</h3>
-                        <p className="text-sm text-gray-400 mt-2">
-                            +7 (982) 213-12-72
-                        </p>
-                        <p className="text-sm text-gray-400 mt-2">
-                            +7 (952) 710-76-16
-                        </p>
+                        <Phone className="text-red-500" aria-hidden="true" />
+                        <h2 className="font-semibold mt-3 text-lg">Телефон</h2>
+                        {site.phones.map((phone, index) => (
+                            <a
+                                key={phone}
+                                href={`tel:${phone}`}
+                                className="block text-sm text-gray-400 mt-2 hover:text-white transition"
+                            >
+                                {site.phoneDisplay[index]}
+                            </a>
+                        ))}
                     </div>
 
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                        <Clock className="text-red-500" />
-                        <h3 className="font-semibold mt-3">Время работы</h3>
+                        <Clock className="text-red-500" aria-hidden="true" />
+                        <h2 className="font-semibold mt-3 text-lg">Время работы</h2>
 
                         <div className="text-sm text-gray-400 mt-2 space-y-1">
                             <p>Пн–Пт: 9:00 – 19:00</p>
@@ -120,21 +141,12 @@ export default function AboutPage() {
 
                 </div>
 
-                {/* CTA (FIXED — NO BLACK BLOCK ISSUE) */}
+                {/* CTA */}
                 <div className="mt-12">
                     <CTA />
                 </div>
 
-                {/* FOOTER */}
-                <footer className="mt-16 border-t border-white/10 pt-8 text-sm text-gray-500 flex flex-col md:flex-row justify-between gap-4">
-
-                    <p>© {new Date().getFullYear()} Ремонт ТНВД и Common Rail</p>
-
-                    <p>Нефтеюганск • Работаем ежедневно • Гарантия на ремонт</p>
-
-                </footer>
-
             </div>
-        </main>
+        </div>
     );
 }

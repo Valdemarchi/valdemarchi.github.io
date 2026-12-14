@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { GalleryItemData } from "@/lib/types";
 
-type Item = {
-  id: string;
-  media_url: string;
-  media_type: "image" | "video";
-  title?: string;
-  comment?: string;
-  created_at?: string;
-};
+export type Item = GalleryItemData;
 
 export default function GalleryClient({ items }: { items: Item[] }) {
   const [active, setActive] = useState<Item | null>(null);
@@ -43,6 +37,9 @@ export default function GalleryClient({ items }: { items: Item[] }) {
               {item.media_type === "image" ? (
                 <img
                   src={item.media_url}
+                  alt={item.title || "Фото выполненной работы"}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-60 object-cover hover:scale-105 transition duration-300"
                 />
               ) : (
@@ -71,6 +68,9 @@ export default function GalleryClient({ items }: { items: Item[] }) {
         <div
           className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
           onClick={() => setActive(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.title || "Просмотр медиа"}
         >
           <div
             className="relative max-w-6xl w-full"
@@ -79,6 +79,7 @@ export default function GalleryClient({ items }: { items: Item[] }) {
             {/* CLOSE */}
             <button
               onClick={() => setActive(null)}
+              aria-label="Закрыть просмотр"
               className="absolute -top-10 right-0 text-white text-3xl hover:text-red-500 transition"
             >
               ✕
@@ -89,6 +90,7 @@ export default function GalleryClient({ items }: { items: Item[] }) {
               {active.media_type === "image" ? (
                 <img
                   src={active.media_url}
+                  alt={active.title || "Фото выполненной работы"}
                   className="max-h-[75vh] w-auto object-contain rounded-xl shadow-2xl"
                 />
               ) : (

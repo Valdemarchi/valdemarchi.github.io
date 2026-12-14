@@ -1,8 +1,18 @@
+import { site } from "@/lib/site";
+
 export default function Reviews() {
   return (
-    <section className="w-full py-16">
-      <div className="flex justify-center px-4">
-        
+    <section className="w-full py-16" aria-labelledby="reviews-title">
+      <div className="flex flex-col items-center px-4">
+
+        <h2 id="reviews-title" className="text-3xl md:text-4xl font-bold text-center">
+          Отзывы клиентов
+        </h2>
+
+        <p className="mt-3 mb-10 text-gray-400 text-center max-w-2xl">
+          Реальные отзывы о ремонте ТНВД и Common Rail в Нефтеюганске — на Яндекс Картах.
+        </p>
+
         <div
           className="relative"
           style={{
@@ -14,20 +24,24 @@ export default function Reviews() {
             overflow: "hidden",
           }}
         >
-          
+
           <iframe
+            title="Отзывы о Дизель Сервис Капиталка86 на Яндекс Картах"
             style={{
               width: "100%",
               height: "720px",
               border: "none",
               display: "block",
             }}
-            src="https://yandex.ru/maps-reviews-widget/73398760255?comments"
+            src={site.yandexWidget}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
           />
 
           <a
-            href="https://yandex.com/maps/org/remont_tnvd_i_common_rail/73398760255/"
+            href={site.yandexMaps}
             target="_blank"
+            rel="noopener noreferrer"
             style={{
               position: "absolute",
               bottom: "6px",
@@ -44,7 +58,7 @@ export default function Reviews() {
               padding: "0 10px",
             }}
           >
-            Ремонт ТНВД и common rail — Яндекс Карты
+            Ремонт ТНВД и Common Rail — Яндекс Карты
           </a>
 
         </div>

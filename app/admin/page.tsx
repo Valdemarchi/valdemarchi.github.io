@@ -38,7 +38,7 @@ export default async function AdminPage({
   const total = leads?.length || 0;
 
   return (
-    <main className="min-h-screen bg-[#0B1220] text-white p-8">
+    <div className="min-h-screen bg-[#0B1220] text-white p-8">
 
       {/* HEADER */}
       <div className="flex flex-col gap-4 mb-8">
@@ -106,7 +106,7 @@ export default async function AdminPage({
       {/* LEADS */}
       <div className="grid gap-4">
         {leads?.length ? (
-          leads.map((lead: any) => (
+          leads.map((lead) => (
             <LeadCard key={lead.id} lead={lead} />
           ))
         ) : (
@@ -116,6 +116,6 @@ export default async function AdminPage({
         )}
       </div>
 
-    </main>
+    </div>
   );
 }

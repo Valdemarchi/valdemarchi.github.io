@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { GalleryItemData } from "@/lib/types";
 
-export default function GalleryItem({ item }: any) {
+export default function GalleryItem({ item }: { item: GalleryItemData }) {
   const [loading, setLoading] = useState(false);
 
   // EDIT STATE
@@ -49,7 +50,7 @@ export default function GalleryItem({ item }: any) {
 
         {/* MEDIA */}
         {item.media_type === "image" ? (
-          <img src={item.media_url} className="w-full h-52 object-cover" />
+          <img src={item.media_url} alt={item.title || "Изображение галереи"} className="w-full h-52 object-cover" />
         ) : (
           <video src={item.media_url} controls className="w-full h-52 object-cover" />
         )}

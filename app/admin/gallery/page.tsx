@@ -15,7 +15,7 @@ export default async function GalleryPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0B1220] text-white p-6">
+    <div className="min-h-screen bg-[#0B1220] text-white p-6">
       <div className="max-w-6xl mx-auto space-y-10">
 
         <h1 className="text-3xl font-bold">Галерея</h1>
@@ -27,6 +27,6 @@ export default async function GalleryPage() {
         <GalleryClient items={items ?? []} />
 
       </div>
-    </main>
+    </div>
   );
 }
