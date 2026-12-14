@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { isValidRussianPhone, updatePhoneMask } from "@/lib/phone";
 
 export default function CTA() {
   const [loading, setLoading] = useState(false);
@@ -26,6 +27,11 @@ export default function CTA() {
 
     if (!formData.consent) {
       setError("Отметьте согласие на обработку персональных данных.");
+      return;
+    }
+
+    if (!isValidRussianPhone(formData.phone)) {
+      setError("Введите номер телефона полностью: +7 (___) ___-__-__.");
       return;
     }
 
@@ -112,11 +118,14 @@ export default function CTA() {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="Телефон"
+                placeholder="+7 (___) ___-__-__"
                 maxLength={30}
                 value={formData.phone}
                 onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
+                  setFormData({
+                    ...formData,
+                    phone: updatePhoneMask(formData.phone, e.target.value),
+                  })
                 }
                 className="w-full p-3 rounded-lg bg-black/30 border border-white/10 focus:border-red-500 outline-none"
                 required

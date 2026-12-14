@@ -2,18 +2,25 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { isValidRussianPhone, updatePhoneMask } from "@/lib/phone";
 
 export default function LeadForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
   const [consent, setConsent] = useState(false);
+  const [phone, setPhone] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!consent) {
       setError("Отметьте согласие на обработку персональных данных.");
+      return;
+    }
+
+    if (!isValidRussianPhone(phone)) {
+      setError("Введите номер телефона полностью: +7 (___) ___-__-__.");
       return;
     }
 
@@ -42,6 +49,7 @@ export default function LeadForm() {
       if (res.ok) {
         setSuccess(true);
         formEl.reset();
+        setPhone("");
         setConsent(false);
       } else {
         setError("Не удалось отправить заявку. Позвоните нам по телефону.");
@@ -78,7 +86,9 @@ export default function LeadForm() {
           inputMode="tel"
           autoComplete="tel"
           maxLength={30}
-          placeholder="Телефон"
+          placeholder="+7 (___) ___-__-__"
+          value={phone}
+          onChange={(e) => setPhone(updatePhoneMask(phone, e.target.value))}
           className="w-full p-3 rounded bg-black/30 border border-white/10"
           required
         />
